@@ -8,13 +8,11 @@ import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.util.backoff.FixedBackOff;
 
 @Configuration
-public class KafkaConfig {
+public class KafkaErrorConfig {
 
     @Bean
     public DefaultErrorHandler errorHandler(KafkaOperations<?, ?> kafkaOperations) {
-
         DeadLetterPublishingRecoverer recoverer = new DeadLetterPublishingRecoverer(kafkaOperations);
-
         return new DefaultErrorHandler(
                 recoverer,
                 new FixedBackOff(1000L, 3L)

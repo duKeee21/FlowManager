@@ -5,6 +5,11 @@ spring:
   application:
     name: flow-manager
 
+  cache:
+    type: redis
+    redis:
+      time-to-live: 10m
+
   data:
     redis:
       host: localhost
@@ -23,6 +28,11 @@ spring:
 
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
 
   kafka:
     bootstrap-servers: localhost:9092
@@ -58,9 +68,9 @@ eureka:
     serviceUrl:
       defaultZone: http://localhost:8761/eureka/
   instance:
-      hostname: localhost
-      prefer-ip-address: true
-      instance-id: ${spring.application.name}:${random.value}
+    hostname: localhost
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${random.value}
 
 app:
   kafka:
@@ -69,3 +79,8 @@ app:
       results: file-conversion-results
     groups:
       flow-manager: flow-manager-group
+
+subscription:
+  service:
+    url: http://localhost:8082
+  max-free-file-size: 100MB
