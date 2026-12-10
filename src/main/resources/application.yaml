@@ -84,3 +84,15 @@ subscription:
   service:
     url: http://localhost:8082
   max-free-file-size: 100MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    tags:
+      application: flowmanager
