@@ -19,8 +19,11 @@ public class FileService {
     private final MinioService minioService;
     private final KafkaProducerService kafkaProducer;
     private final FileRecordRepository repository;
+    private final SubscriptionValidator subscriptionValidator;
 
-    public UUID uploadFile(MultipartFile file) throws Exception {
+    public UUID uploadFile(MultipartFile file, String login) throws Exception {
+        subscriptionValidator.validateUploadFile(login, file.getSize());
+
         String originalName = file.getOriginalFilename();
 
         FileRecord record = new FileRecord();

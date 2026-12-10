@@ -15,6 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,9 +31,11 @@ public class FileController {
     private final FileService fileService;
 
     @PostMapping
-    public ResponseEntity<UploadResponse> uploadFile(@RequestParam("file") MultipartFile file) throws Exception {
-
-        UUID id = fileService.uploadFile(file);
+    public ResponseEntity<UploadResponse> uploadFile(
+            @RequestParam("file") MultipartFile file,
+            @RequestHeader(value = "X-User-Login", required = false) String login
+    ) throws Exception {
+        UUID id = fileService.uploadFile(file, login);
 
         return ResponseEntity.accepted().body(new UploadResponse(
                 id.toString(),
